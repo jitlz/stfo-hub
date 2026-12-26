@@ -14,11 +14,14 @@
         This is an <strong>unofficial, fan-made</strong> wiki built for fun and slightly assisted by AI.
         Info might not always be 100% up to date, so don't take it as official game news!
       </p>
-      <label style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:16px; font-size:0.9rem; color:#d8b4fe; cursor:pointer;">
-        <input id="intro-dont-show" type="checkbox" style="cursor:pointer;">
-        Don't show again
+         <label style="display:inline-flex; align-items:center; justify-content:center; gap:8px; margin:0 auto 18px; font-size:0.9rem; color:#d8b4fe; cursor:pointer; white-space:nowrap;">
+        <input id="intro-dont-show" type="checkbox" style="width:16px; height:16px; margin:0; accent-color:#c084fc; cursor:pointer;">
+        <span>Don't show again</span>
       </label>
-      <button id="intro-continue" type="button" onclick="if (document.getElementById('intro-dont-show').checked) { localStorage.setItem('stfo_intro_seen','1'); } document.getElementById('intro-overlay').style.display='none';">Continue</button>
+      <div style="display:flex; justify-content:center;">
+        <button id="intro-continue" type="button" onclick="if (document.getElementById('intro-dont-show').checked) { localStorage.setItem('stfo_intro_seen','1'); } document.getElementById('intro-overlay').style.display='none';">Continue</button>
+      </div>
+
     </div>
   </div>
   <script>
