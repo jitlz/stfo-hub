@@ -12,11 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
     input.addEventListener("input", () => {
       const q = input.value.trim().toLowerCase();
       let anyHit = false;
-if (!q) {
-  document.querySelectorAll("section, .card, .card li").forEach((el) => {
-    el.style.display = "";
-  });
-}
 
       document.querySelectorAll("section").forEach((sec) => {
         let secHit = false;
