@@ -1,0 +1,122 @@
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Search bar
+  const input = document.querySelector("input");
+  const mainContainer = document.querySelector(".main") || document.querySelector(".container") || document.body;
+  const emptyState = document.createElement("div");
+  emptyState.className = "empty-search-state";
+  emptyState.textContent = "No matches found.";
+  emptyState.style.display = "none";
+  mainContainer.appendChild(emptyState);
+
+  if (input) {
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let anyHit = false;
+
+      document.querySelectorAll("section").forEach((sec) => {
+        let secHit = false;
+        sec.querySelectorAll(".card").forEach((card) => {
+          const lis = [...card.querySelectorAll("li")];
+          let cardHit = false;
+          if (lis.length) {
+            lis.forEach((li) => {
+              const ok = !q || li.textContent.toLowerCase().includes(q);
+              li.style.display = ok ? "" : "none";
+              if (ok) cardHit = true;
+            });
+          } else {
+            cardHit = !q || card.textContent.toLowerCase().includes(q);
+          }
+          card.style.display = cardHit ? "" : "none";
+          if (cardHit) secHit = true;
+        });
+        const showSec = secHit || !q;
+        sec.style.display = showSec ? "" : "none";
+        if (secHit) anyHit = true;
+      });
+
+      emptyState.style.display = q && !anyHit ? "" : "none";
+    });
+  }
+
+
+  
+
+  // 2. Galaxy wallpaper
+  const canvas = document.getElementById("galaxy-bg");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    const stars = Array.from({ length: 700 }, (_, i) => ({
+      r: Math.pow(Math.random(), 1.2) * 560,
+      a: ((i % 3) / 3) * Math.PI * 2 + Math.random() * 1.4,
+      size: Math.random() * 2.4 + 0.7,
+      speed: 0.0008 + Math.random() * 0.0018,
+      hue: i % 3 === 0 ? "232,121,249" : i % 2 === 0 ? "139,92,246" : "255,255,255",
+    }));
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = canvas.width * 0.55;
+      const cy = canvas.height * 0.45;
+
+      const glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, 340);
+      glow.addColorStop(0, "rgba(232,121,249,0.28)");
+      glow.addColorStop(0.5, "rgba(124,58,237,0.16)");
+      glow.addColorStop(1, "rgba(5,2,13,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const s of stars) {
+        s.a += s.speed;
+        const x = cx + Math.cos(s.a + s.r * 0.012) * s.r * 1.2;
+        const y = cy + Math.sin(s.a + s.r * 0.012) * s.r * 0.55;
+        ctx.fillStyle = `rgba(${s.hue},0.85)`;
+        ctx.beginPath();
+        ctx.arc(x, y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+  }
+
+  // 3. Expand buttons
+  const backdrop = document.createElement("div");
+  backdrop.className = "card-modal-backdrop";
+  backdrop.innerHTML = `<div class="card-modal" role="dialog" aria-modal="true"><button class="card-modal-close" type="button">Close</button><div class="card-modal-body"></div></div>`;
+  document.body.appendChild(backdrop);
+
+  const modalBody = backdrop.querySelector(".card-modal-body");
+  const closeBtn = backdrop.querySelector(".card-modal-close");
+  const closeModal = () => backdrop.classList.remove("open");
+
+  closeBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+
+  document.querySelectorAll(".card").forEach((card) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card-expand-btn";
+    btn.textContent = "Expand";
+    btn.addEventListener("click", () => {
+      const clone = card.cloneNode(true);
+      clone.querySelector(".card-expand-btn")?.remove();
+      modalBody.innerHTML = "";
+      modalBody.appendChild(clone);
+      backdrop.classList.add("open");
+    });
+    card.appendChild(btn);
+  });
+});

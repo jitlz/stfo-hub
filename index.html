@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STFO Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="galaxy-bg" aria-hidden="true"></canvas>
+
+  <header>
+    <h1>STFO Hub</h1>
+
+    <nav class="top-nav">
+      <ul>
+        <li><a href="#swords">Swords</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#time-and-tokens">Time &amp; Tokens</a></li>
+        <li><a href="#fighter-pass">Fighter Pass</a></li>
+        <li><a href="#titles">Titles</a></li>
+        <li><a href="#badges">Badges</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search..." />
+    </div>
+  </header>
+
+  <div class="container">
+
+
+        <div class="main">
+            <section id="swords" class="card-grid">
+                <h2>Swords</h2>
+                <div class="card">
+                    <h3>Capsule Swords</h3>
+                    <p>Purely cosmetic. First added around 3/28/2021 as gacha skins (originally 1k time or 500 xp, later changed to tokens with varying prices).</p>
+                    <ul>
+                        <li>Shop/Current (+ removed): Capsule #1 (Removed), Capsule #2 (Removed), Community #1, Community #2, Curated King's Capsule #1, Curated King's Capsule #2, Curated Strange's Capsule, Community #4</li>
+                        <li>Event / Time-limited: Christmas '21, Christmas '22, Christmas '23, Naughty/Nice/Christmas '24, Halloween '22, Halloween '23</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Drop Swords</h3>
+                    <p>Announced in the STFO Discord server beforehand. Limited stock or time-limited in the store, unobtainable outside the market once sold out. Sometimes followed by a major admin soda drop on the map.</p>
+                    <ul>
+                        <li>Heart Mender/Breaker</li>
+                        <li>New Years '24</li>
+                        <li>Toxic Sword</li>
+                        <li>Silly Nuke/Tesla Model Y</li>
+                        <li>Cupid/Anti-Cupid</li>
+                        <li>Test Sword</li>
+                        <li>Killercrow/jhack-o-bomber</li>
+                        <li>Spellbound/The Denouncer</li>
+                        <li>Lovestruck</li>
+                        <li>Easter Saber</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Admin & Custom Swords</h3>
+                    <p>Exclusive to admins or custom-requested by users (often limited stock/high prices; mostly staff, ex-staff, or competition winners).</p>
+                    <ul>
+                        <li>Ban Hammer (Admin)</li>
+                        <li>Meliodas (Admin)</li>
+                        <li>LINKED SWORD (Admin)</li>
+                        <li>Strange's Arsenal (Admin)</li>
+                        <li>Ccllaassssiicc (Admin)</li>
+                        <li>Soda Cannon (Admin - Deleted)</li>
+                        <li>Cam's Claw (Admin + Custom)</li>
+                        <li>PINK SABER!!! (Admin + Custom)</li>
+                        <li>StrangeEggs' AK47 (Admin + Custom)</li>
+                        <li>StrangeEggs' Intervention (Admin + Custom)</li>
+                        <li>Wavesword's Script (Custom)</li>
+                        <li>Radio 2: The Game (Custom)</li>
+                        <li>The Icon of Wrath (Custom)</li>
+                        <li>Blaze's Decree (Custom)</li>
+                        <li>4lpha/8-bit sword (Custom)</li>
+                        <li>50alpha's sword (Custom)</li>
+                        <li>Ferrum in Circuitu (Custom)</li>
+                        <li>Jikue's Heart (Custom)</li>
+                        <li>JennIcy's bolt (Custom)</li>
+                        <li>Minionfan's Scythe Of Fate (Custom)</li>
+                        <li>Freezuh (Custom)</li>
+                        <li>Lxl/Deto Burrito (Why?) (Custom)</li>
+                        <li>Dua's Ire (Custom)</li>
+                        <li>View's Paradox (Custom)</li>
+                        <li>King's Light (Custom)</li>
+                        <li>King's Darkness (Custom)</li>
+                        <li>King's Ghost (Custom)</li>
+                        <li>King's Saber (Custom)</li>
+                        <li>🧏🤫[Mute Sword] (Custom)</li>
+                        <li>Paintbrush (Custom)</li>
+                        <li>Not a Tron Bike (Custom)</li>
+                        <li>Da Capo (Custom)</li>
+                        <li>Inconspicuous Hammer (Custom)</li>
+                        <li>The Harbinger Of Doom (Custom)</li>
+                        <li>Murasame (Custom)</li>
+                        <li>Zotoron's Cresendo (Custom)</li>
+                        <li>fn fish (Admin/Custom)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Robux Swords</h3>
+                    <p>Also called gamepass swords. Bought in-game with Robux; non-refundable and cannot be traded/sold on the market.</p>
+                    <ul>
+                        <li>RGB Saber (formerly RGB Sword)</li>
+                        <li>Obama Blade</li>
+                        <li>Hacker Sword</li>
+                        <li>Doge Sword</li>
+                        <li>Aurora Borealis</li>
+                        <li>VIP Sword (part of gamepass)</li>
+                        <li>Supporter Sword</li>
+                        <li>Cupid's Blade</li>
+                        <li>Spooky Saber</li>
+                        <li>Independence Sword</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Misc Swords</h3>
+                    <p>Unconventionally obtained (levels, kills, time, trophies, quests, or easter eggs). Not on the marketplace except trophies.</p>
+                    <ul>
+                        <li>Ice Sword (Leveling)</li>
+                        <li>Dark Katana (Leveling)</li>
+                        <li>High Density (Leveling)</li>
+                        <li>Venomshank (Time)</li>
+                        <li>Firebrand (Time)</li>
+                        <li>Ghostwalker (Time)</li>
+                        <li>Windforce (Time)</li>
+                        <li>Illumina (Time)</li>
+                        <li>Darkheart (Time)</li>
+                        
+<li>Dominator (Kills)</li>
+<li>Lightning Sword (Kills)</li>
+<li>Red Death (Kills)</li>
+<li>Baguette (Easter Egg)</li>
+<li>Infection (Easter Egg)</li>
+<li>Trophy V1 (Multiple ways)</li>
+<li>Trophy V2 (Tourney)</li>
+<li>Trophy V3 (Tourney)</li>
+<li>Booster Sword (Reserved)</li>
+<li>Classic Sword (Starter)</li>
+<li>Pizza Slice (Quest)</li>
+        </ul>
+    </div>
+</section>
+<section id="games">
+  <h2>Games</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Main Game &amp; Modes</h3>
+      <ul>
+        <li>Core STFO experience &amp; grinding zones</li>
+        <li>Trading hub / marketplace servers</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Events &amp; Side Modes</h3>
+      <ul>
+        <li>Seasonal / limited-time event places</li>
+        <li>Check pinned links so you don't join fakes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+        <section id="titles">
+    <h2>Titles</h2>
+    <p>In-game cosmetic used next to the nametag and in chat. Obtained via Fighter-passes (which have tons of titles), Gamepasses/Robux, Requirements, Drops, or Miscellaneous.</p>
+    <div class="card-grid">
+
+            <div class="card">
+                <h3>Gamepasses &amp; Robux Titles</h3>
+                <p>One-time Robux purchases (except Benefactor, earned from buying sodas/donating—donating sodas unlocks more titles like Donor).</p>
+                <ul>
+                    <li>Benefactor (Sodas/Donating - needs fact check)</li>
+                    <li>Donor (Donating/Sodas)</li>
+                    <li>Supporter</li>
+                    <li>VIP (VIP gamepass)</li>
+                    <li>Super (Super Supporter gamepass)</li>
+                    <li>Patron</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Requirements Titles</h3>
+                <p>Free to earn by completing specific requirements (if removed, you likely have to re-earn it).</p>
+                <ul>
+                    <li>Winner (Tourney winners)</li>
+                    <li>Artist (Fan-artists)</li>
+                    <li>Fan (Group members - easiest to get)</li>
+                    <li>Pride (Have a Pride sword with 4,200 kills)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Drop Titles</h3>
+                <p>Time-limited titles bought with tokens during holiday/event drops. Permanently off-sale once gone; no recompensation if lost.</p>
+                <ul>
+                    <li>Cupid '25</li>
+                    <li>New Years '24</li>
+                    <li>V'Day '24</li>
+                    <li>V'Day '23</li>
+                    <li>Hallows '23</li>
+                    <li>Spooky '23</li>
+                    <li>Xmas '22</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Miscellaneous Titles</h3>
+                <p>Titles that don't fit other categories.</p>
+                <ul>
+                    <li>Brickmaster (Badge in detourious' game "lay some bricks for funny")</li>
+                    <li>Memer (2nd–5th place in April 2021 STFO meme contest)</li>
+                    <li>Dasher (Give a DoorDash gift code to detourious)</li>
+                    <li>Snow (Previously a gamepass, now unobtainable)</li>
+                    <li>Nitro Booster (Boost the official Discord: discord.gg/stfo)</li>
+                    <li>Cheater (Unknown requirement, dropped at least once)</li>
+                </ul>
+            </div>
+        </section>
+<section id="time-and-tokens">
+  <h2>Time &amp; Tokens</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Earning Time</h3>
+      <ul>
+        <li>Outside safe zone farming</li>
+        <li>Tasks and Fighter Pass (FP)</li>
+        <li>Soda drops</li>
+        <li>Clans</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Time Colors</h3>
+      <ul>
+        <li>0+: 194, 194, 194</li>
+        <li>100+: 110, 217, 223</li>
+        <li>1K+: 173, 76, 223</li>
+        <li>10K+: 222, 45, 46</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Tokens &amp; Tax</h3>
+      <ul>
+        <li>100 Time = 1 Token</li>
+        <li>Daily and weekly tasks</li>
+        <li>10% marketplace tax</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>MP Tokens &amp; Trading</h3>
+      <ul>
+        <li>1 MP Token = 20 Tokens</li>
+        <li>Hourly max limits apply</li>
+        <li>Watch out for scams; use trusted middlemen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="fighter-pass">
+  <h2>Fighter Pass</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Overview</h3>
+      <ul>
+        <li>Tiered progression rewards earned by playing</li>
+        <li>Pairs with daily/weekly tasks for extra Time &amp; Tokens</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Free vs Premium</h3>
+      <ul>
+        <li>Free track: baseline materials, Time, and Tokens</li>
+        <li>Premium track: bonus cosmetics, titles, or boosts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="badges">
+  <h2>Badges</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Progression Badges</h3>
+      <ul>
+        <li>Milestone &amp; mode completion badges</li>
+        <li>Event-specific badges (check patch notes for reruns)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Special &amp; Community</h3>
+      <ul>
+        <li>Creator, tester, or staff-linked badges</li>
+        <li>Unlocks bragging rights and select cosmetics/titles</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="faq">
+  <h2>FAQ</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Trading &amp; Tokens</h3>
+      <ul>
+        <li>How do MP Tokens convert? 1 MP Token = 20 Tokens (hourly caps may apply).</li>
+        <li>How do I avoid scams? Double-check trades and use trusted middlemen.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Wiki Updates</h3>
+      <ul>
+        <li>Stats, drop rates, and requirements can shift with patches.</li>
+        <li>Check back after major updates for updated cards and tables.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script src="script.js" defer></script>
+<canvas id="galaxy-bg" aria-hidden="true"></canvas>
+
+
