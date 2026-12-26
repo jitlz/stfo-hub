@@ -120,3 +120,81 @@ document.addEventListener("DOMContentLoaded", () => {
     card.appendChild(btn);
   });
 });
+const galaxyCanvas = document.getElementById("galaxy-bg");
+if (galaxyCanvas) {
+  const ctx = galaxyCanvas.getContext("2d");
+  let w = (galaxyCanvas.width = window.innerWidth);
+  let h = (galaxyCanvas.height = window.innerHeight);
+
+  const stars = Array.from({ length: 130 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 1.6 + 0.4,
+    a: Math.random(),
+    speed: Math.random() * 0.015 + 0.004
+  }));
+
+  let shootingStar = null;
+  let pointer = { x: 0, y: 0 };
+
+  window.addEventListener("resize", () => {
+    w = galaxyCanvas.width = window.innerWidth;
+    h = galaxyCanvas.height = window.innerHeight;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    pointer.x = (e.clientX / w - 0.5) * 18;
+    pointer.y = (e.clientY / h - 0.5) * 18;
+  });
+
+  function spawnShooter() {
+    if (shootingStar || Math.random() > 0.006) return;
+    shootingStar = {
+      x: Math.random() * w * 0.8,
+      y: Math.random() * h * 0.35,
+      vx: 9 + Math.random() * 4,
+      vy: 4 + Math.random() * 2,
+      life: 1
+    };
+  }
+
+  function renderGalaxy() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const s of stars) {
+      s.a += s.speed;
+      const alpha = 0.35 + Math.sin(s.a) * 0.35;
+      ctx.fillStyle = `rgba(235, 225, 255, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(s.x + pointer.x * s.r * 0.35, s.y + pointer.y * s.r * 0.35, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    spawnShooter();
+    if (shootingStar) {
+      const grad = ctx.createLinearGradient(
+        shootingStar.x,
+        shootingStar.y,
+        shootingStar.x - shootingStar.vx * 7,
+        shootingStar.y - shootingStar.vy * 7
+      );
+      grad.addColorStop(0, `rgba(216, 180, 254, ${shootingStar.life})`);
+      grad.addColorStop(1, "rgba(216, 180, 254, 0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(shootingStar.x, shootingStar.y);
+      ctx.lineTo(shootingStar.x - shootingStar.vx * 7, shootingStar.y - shootingStar.vy * 7);
+      ctx.stroke();
+
+      shootingStar.x += shootingStar.vx;
+      shootingStar.y += shootingStar.vy;
+      shootingStar.life -= 0.025;
+      if (shootingStar.life <= 0) shootingStar = null;
+    }
+
+    requestAnimationFrame(renderGalaxy);
+  }
+
+  renderGalaxy();
+}

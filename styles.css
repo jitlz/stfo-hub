@@ -363,3 +363,45 @@ body {
   justify-content: center;
   background: rgba(0, 0, 0, 0.72);
 }
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(139, 92, 246, 0.22), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.14), transparent 42%),
+    radial-gradient(circle at 55% 85%, rgba(192, 38, 211, 0.18), transparent 50%);
+  filter: blur(45px);
+  animation: nebulaDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaDrift {
+  0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+
+.card,
+.category-card,
+[class*="card"] {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover,
+.category-card:hover,
+[class*="card"]:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.75);
+  box-shadow: 0 12px 30px rgba(109, 40, 217, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .card,
+  .category-card,
+  [class*="card"] {
+    animation: none;
+    transition: none;
+  }
+}
