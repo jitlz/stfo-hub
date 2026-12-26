@@ -7,17 +7,26 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+   <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="intro-box">
       <h2 id="intro-title">Welcome to STFO Hub</h2>
       <p>
         This is an <strong>unofficial, fan-made</strong> wiki built for fun and slightly assisted by AI.
         Info might not always be 100% up to date, so don't take it as official game news!
       </p>
-     <button id="intro-continue" type="button" onclick="localStorage.setItem('stfo_intro_seen','1'); document.getElementById('intro-overlay').style.display='none';">Continue</button>
-
+      <label style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:16px; font-size:0.9rem; color:#d8b4fe; cursor:pointer;">
+        <input id="intro-dont-show" type="checkbox" style="cursor:pointer;">
+        Don't show again
+      </label>
+      <button id="intro-continue" type="button" onclick="if (document.getElementById('intro-dont-show').checked) { localStorage.setItem('stfo_intro_seen','1'); } document.getElementById('intro-overlay').style.display='none';">Continue</button>
     </div>
   </div>
+  <script>
+    if (localStorage.getItem("stfo_intro_seen") === "1") {
+      document.getElementById("intro-overlay").style.display = "none";
+    }
+  </script>
+
 
   <canvas id="galaxy-bg" aria-hidden="true"></canvas>
 
